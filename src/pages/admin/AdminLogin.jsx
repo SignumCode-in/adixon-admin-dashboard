@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { authAPI } from '../../services/api';
 import { ShieldCheck, Lock, Mail, Eye, EyeOff, KeyRound } from 'lucide-react';
@@ -388,6 +388,16 @@ export default function AdminLogin() {
           >
             Switch to {theme === 'light' ? 'Dark' : 'Light'} Mode
           </button>
+        </div>
+
+        <div style={{ marginTop: '16px', display: 'flex', justifyContent: 'center', gap: '12px', fontSize: '12px', color: 'var(--color-text-tertiary)' }}>
+          <Link to="/privacy-policy" style={{ color: 'var(--color-text-secondary)', textDecoration: 'none' }}>
+            Privacy Policy
+          </Link>
+          <span>&middot;</span>
+          <Link to="/terms-and-conditions" style={{ color: 'var(--color-text-secondary)', textDecoration: 'none' }}>
+            Terms &amp; Conditions
+          </Link>
         </div>
       </div>
     </div>

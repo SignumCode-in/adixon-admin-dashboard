@@ -14,6 +14,10 @@ import ClinicLayout from './layouts/ClinicLayout';
 import AdminLogin from './pages/admin/AdminLogin';
 import Login from './pages/Login';
 
+// Public Legal Pages
+import PrivacyPolicy from './pages/legal/PrivacyPolicy';
+import TermsAndConditions from './pages/legal/TermsAndConditions';
+
 // Governance & System Admin Pages
 import Analytics from './pages/Analytics';
 import Clinics from './pages/Clinics';
@@ -57,6 +61,12 @@ export default function App() {
             {/* Dedicated Master Admin Authentication */}
             <Route path="/admin/login" element={<AdminLogin />} />
             <Route path="/admin" element={<Navigate to="/admin/dashboard" replace />} />
+
+            {/* Public Legal Pages */}
+            <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+            <Route path="/privacy" element={<Navigate to="/privacy-policy" replace />} />
+            <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
+            <Route path="/terms" element={<Navigate to="/terms-and-conditions" replace />} />
 
             {/* ======================================================== */}
             {/* 2. MASTER ADMIN PLATFORM PORTAL (/admin/*)              */}
