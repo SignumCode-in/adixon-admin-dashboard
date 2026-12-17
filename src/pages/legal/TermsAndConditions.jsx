@@ -223,8 +223,8 @@ const TERMS_SECTIONS = [
           <strong>Adixon Clinic OS — SignumCode</strong>
           <br />
           Email:{' '}
-          <a href="mailto:manager@signumcode.in" style={{ color: 'var(--color-primary)' }}>
-            manager@signumcode.in
+          <a href="mailto:adixonclinicos@gmail.com" style={{ color: 'var(--color-primary)' }}>
+            adixonclinicos@gmail.com
           </a>
         </div>
       </>

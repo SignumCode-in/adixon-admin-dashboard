@@ -111,10 +111,10 @@ export default function LegalLayout({
               <Mail size={14} style={{ color: 'var(--color-primary)' }} />
               <strong>Contact:</strong>{' '}
               <a
-                href="mailto:manager@signumcode.in"
+                href="mailto:adixonclinicos@gmail.com"
                 style={{ color: 'var(--color-primary)', textDecoration: 'none' }}
               >
-                manager@signumcode.in
+                adixonclinicos@gmail.com
               </a>
             </span>
           </div>
@@ -172,7 +172,7 @@ export default function LegalLayout({
             <Link to="/privacy-policy">Privacy Policy</Link>
             <Link to="/terms-and-conditions">Terms &amp; Conditions</Link>
             <Link to="/login">Clinic Portal Login</Link>
-            <a href="mailto:manager@signumcode.in">manager@signumcode.in</a>
+            <a href="mailto:adixonclinicos@gmail.com">adixonclinicos@gmail.com</a>
           </div>
         </div>
       </footer>

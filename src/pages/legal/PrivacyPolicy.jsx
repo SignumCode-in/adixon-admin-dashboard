@@ -177,8 +177,8 @@ const PRIVACY_SECTIONS = [
         <p>
           Clinics may deactivate or soft-delete staff and patient records within the platform. To request permanent
           deletion of your Adixon user account or clinic workspace data, email{' '}
-          <a href="mailto:manager@signumcode.in" style={{ color: 'var(--color-primary)' }}>
-            manager@signumcode.in
+          <a href="mailto:adixonclinicos@gmail.com" style={{ color: 'var(--color-primary)' }}>
+            adixonclinicos@gmail.com
           </a>{' '}
           from your registered email address. We will verify your identity and process deletion requests within a
           reasonable timeframe, subject to applicable medical record retention laws.
@@ -233,8 +233,8 @@ const PRIVACY_SECTIONS = [
           <strong>Adixon Clinic OS — SignumCode</strong>
           <br />
           Email:{' '}
-          <a href="mailto:manager@signumcode.in" style={{ color: 'var(--color-primary)' }}>
-            manager@signumcode.in
+          <a href="mailto:adixonclinicos@gmail.com" style={{ color: 'var(--color-primary)' }}>
+            adixonclinicos@gmail.com
           </a>
         </div>
       </>
