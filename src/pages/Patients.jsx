@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { patientAPI, dashboardAPI, appointmentAPI, instructionAPI, consentAPI, prescriptionAPI, labAPI, certificateAPI } from '../services/api';
 import { useAuth } from '../context/AuthContext';
@@ -22,7 +22,12 @@ import {
   CheckCircle2, 
   ExternalLink,
   Phone,
-  Building
+  Building,
+  Filter,
+  ArrowUpDown,
+  ArrowUp,
+  ArrowDown,
+  RotateCcw
 } from 'lucide-react';
 import ViewToggle from '../components/common/ViewToggle';
 
@@ -36,9 +41,15 @@ export default function Patients() {
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
 
-  // Search & Clinic Filter State
+  // Search, Clinic, Filters & Sorting State
   const [search, setSearch] = useState('');
   const [filterClinicId, setFilterClinicId] = useState(activeClinicId || 'all');
+  const [filterGender, setFilterGender] = useState('all');
+  const [filterBloodGroup, setFilterBloodGroup] = useState('all');
+  const [filterAgeGroup, setFilterAgeGroup] = useState('all');
+  const [filterAllergy, setFilterAllergy] = useState('all');
+  const [sortKey, setSortKey] = useState('createdAt'); // 'createdAt' | 'full_name' | 'age' | 'blood_group'
+  const [sortOrder, setSortOrder] = useState('desc'); // 'asc' | 'desc'
 
   // Page View Mode: 'list' | 'editor'
   const [viewMode, setViewMode] = useState('list');
@@ -487,10 +498,166 @@ export default function Patients() {
     setAge(calculatedAge < 0 ? 0 : calculatedAge);
   };
 
-  const filtered = patients.filter((p) =>
-    p.full_name.toLowerCase().includes(search.toLowerCase()) ||
-    p.phone.includes(search)
+  // Sorting and Filtering logic
+  const filteredAndSorted = useMemo(() => {
+    let result = patients.filter((p) => {
+      // Search: Name, Phone, Email, Address
+      if (search.trim()) {
+        const q = search.toLowerCase().trim();
+        const nameMatch = (p.full_name || '').toLowerCase().includes(q);
+        const phoneMatch = (p.phone || '').includes(q);
+        const emailMatch = (p.email || '').toLowerCase().includes(q);
+        const addressMatch = (p.address || '').toLowerCase().includes(q);
+        if (!nameMatch && !phoneMatch && !emailMatch && !addressMatch) return false;
+      }
+
+      // Gender Filter
+      if (filterGender !== 'all') {
+        if ((p.gender || '').toLowerCase() !== filterGender.toLowerCase()) return false;
+      }
+
+      // Blood Group Filter
+      if (filterBloodGroup !== 'all') {
+        if ((p.blood_group || '').toUpperCase() !== filterBloodGroup.toUpperCase()) return false;
+      }
+
+      // Age Group Filter
+      if (filterAgeGroup !== 'all') {
+        const patientAge = Number(p.age) || 0;
+        if (filterAgeGroup === '0-17' && !(patientAge >= 0 && patientAge <= 17)) return false;
+        if (filterAgeGroup === '18-35' && !(patientAge >= 18 && patientAge <= 35)) return false;
+        if (filterAgeGroup === '36-59' && !(patientAge >= 36 && patientAge <= 59)) return false;
+        if (filterAgeGroup === '60+' && !(patientAge >= 60)) return false;
+      }
+
+      // Allergy Filter
+      if (filterAllergy !== 'all') {
+        const rawAllergy = (p.allergies || '').trim().toLowerCase();
+        const hasAllergy = Boolean(rawAllergy && !['none', 'nil', 'no', 'n/a', 'na', '-', 'normal'].includes(rawAllergy));
+        if (filterAllergy === 'has_allergies' && !hasAllergy) return false;
+        if (filterAllergy === 'no_allergies' && hasAllergy) return false;
+      }
+
+      return true;
+    });
+
+    // Sorting
+    result.sort((a, b) => {
+      let comparison = 0;
+      if (sortKey === 'full_name') {
+        const nameA = (a.full_name || '').trim();
+        const nameB = (b.full_name || '').trim();
+        comparison = nameA.localeCompare(nameB, undefined, { sensitivity: 'base' });
+      } else if (sortKey === 'age') {
+        const ageA = Number(a.age) || 0;
+        const ageB = Number(b.age) || 0;
+        comparison = ageA - ageB;
+      } else if (sortKey === 'blood_group') {
+        const bgA = (a.blood_group || '').trim();
+        const bgB = (b.blood_group || '').trim();
+        comparison = bgA.localeCompare(bgB);
+      } else if (sortKey === 'createdAt') {
+        const timeA = a.createdAt ? new Date(a.createdAt).getTime() : (a._id ? parseInt(a._id.substring(0, 8), 16) * 1000 : 0);
+        const timeB = b.createdAt ? new Date(b.createdAt).getTime() : (b._id ? parseInt(b._id.substring(0, 8), 16) * 1000 : 0);
+        comparison = timeA - timeB;
+      }
+
+      return sortOrder === 'desc' ? -comparison : comparison;
+    });
+
+    return result;
+  }, [patients, search, filterGender, filterBloodGroup, filterAgeGroup, filterAllergy, sortKey, sortOrder]);
+
+  const currentSortValue = `${sortKey}_${sortOrder}`;
+
+  const handleSortSelectChange = (e) => {
+    const val = e.target.value;
+    switch (val) {
+      case 'createdAt_desc':
+        setSortKey('createdAt');
+        setSortOrder('desc');
+        break;
+      case 'createdAt_asc':
+        setSortKey('createdAt');
+        setSortOrder('asc');
+        break;
+      case 'full_name_asc':
+        setSortKey('full_name');
+        setSortOrder('asc');
+        break;
+      case 'full_name_desc':
+        setSortKey('full_name');
+        setSortOrder('desc');
+        break;
+      case 'age_asc':
+        setSortKey('age');
+        setSortOrder('asc');
+        break;
+      case 'age_desc':
+        setSortKey('age');
+        setSortOrder('desc');
+        break;
+      case 'blood_group_asc':
+        setSortKey('blood_group');
+        setSortOrder('asc');
+        break;
+      case 'blood_group_desc':
+        setSortKey('blood_group');
+        setSortOrder('desc');
+        break;
+      default:
+        break;
+    }
+  };
+
+  const handleHeaderSort = (key) => {
+    if (sortKey === key) {
+      setSortOrder(prev => prev === 'asc' ? 'desc' : 'asc');
+    } else {
+      setSortKey(key);
+      setSortOrder(key === 'createdAt' ? 'desc' : 'asc');
+    }
+  };
+
+  const renderSortIndicator = (key) => {
+    if (sortKey === key) {
+      return sortOrder === 'asc' ? (
+        <ArrowUp size={13} style={{ color: 'var(--color-primary)' }} />
+      ) : (
+        <ArrowDown size={13} style={{ color: 'var(--color-primary)' }} />
+      );
+    }
+    return <ArrowUpDown size={12} style={{ opacity: 0.35 }} />;
+  };
+
+  const hasActiveFilters = Boolean(
+    search.trim() ||
+    filterGender !== 'all' ||
+    filterBloodGroup !== 'all' ||
+    filterAgeGroup !== 'all' ||
+    filterAllergy !== 'all' ||
+    sortKey !== 'createdAt' ||
+    sortOrder !== 'desc'
   );
+
+  const activeFiltersCount = (
+    (search.trim() ? 1 : 0) +
+    (filterGender !== 'all' ? 1 : 0) +
+    (filterBloodGroup !== 'all' ? 1 : 0) +
+    (filterAgeGroup !== 'all' ? 1 : 0) +
+    (filterAllergy !== 'all' ? 1 : 0)
+  );
+
+  const handleResetFilters = () => {
+    setSearch('');
+    setFilterGender('all');
+    setFilterBloodGroup('all');
+    setFilterAgeGroup('all');
+    setFilterAllergy('all');
+    setSortKey('createdAt');
+    setSortOrder('desc');
+  };
+
 
   // If in 'editor' viewMode, render FULL PAGE SCREEN EDITOR instead of popup modal!
   if (viewMode === 'editor') {
@@ -780,54 +947,235 @@ export default function Patients() {
           </div>
         )}
 
-        <div className="card" style={{ padding: '12px 16px', marginBottom: '16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px', flexWrap: 'wrap' }}>
-          <div style={{ position: 'relative', flex: 1, maxWidth: '300px' }}>
-            <input
-              type="text"
-              className="input-field"
-              placeholder="Search by name or phone..."
-              style={{ paddingLeft: '32px' }}
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-            />
-            <Search size={14} style={{ position: 'absolute', left: '10px', top: '12px', color: 'var(--color-text-tertiary)' }} />
+        <div className="card" style={{ padding: '16px', marginBottom: '16px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+          {/* Top Bar: Search, Clinic Filter (Admin), Sort By, View Toggle */}
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap' }}>
+            <div style={{ position: 'relative', flex: 1, minWidth: '240px', maxWidth: '360px' }}>
+              <input
+                type="text"
+                className="input-field"
+                placeholder="Search by name, phone, email, address..."
+                style={{ paddingLeft: '32px', paddingRight: search ? '30px' : '12px' }}
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+              />
+              <Search size={14} style={{ position: 'absolute', left: '10px', top: '12px', color: 'var(--color-text-tertiary)' }} />
+              {search && (
+                <button
+                  type="button"
+                  onClick={() => setSearch('')}
+                  style={{
+                    position: 'absolute',
+                    right: '8px',
+                    top: '8px',
+                    background: 'transparent',
+                    border: 'none',
+                    cursor: 'pointer',
+                    color: 'var(--color-text-tertiary)',
+                    padding: '4px',
+                    display: 'flex',
+                    alignItems: 'center'
+                  }}
+                  title="Clear search"
+                >
+                  <X size={14} />
+                </button>
+              )}
+            </div>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+              {user?.role === 'admin' && (
+                <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <label className="form-label" style={{ fontSize: '12px', margin: 0, whiteSpace: 'nowrap', fontWeight: '600' }}>
+                    Clinic:
+                  </label>
+                  <select
+                    className="input-field"
+                    style={{ maxWidth: '180px', fontSize: '12px', padding: '6px 10px' }}
+                    value={filterClinicId}
+                    onChange={(e) => setFilterClinicId(e.target.value)}
+                  >
+                    <option value="all">All Clinics (Master Admin)</option>
+                    {clinicsList.map(c => (
+                      <option key={c._id} value={c._id}>{c.name}</option>
+                    ))}
+                  </select>
+                </div>
+              )}
+
+              {/* Sort By Dropdown */}
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <label className="form-label" style={{ fontSize: '12px', margin: 0, whiteSpace: 'nowrap', fontWeight: '600' }}>
+                  Sort By:
+                </label>
+                <select
+                  className="input-field"
+                  style={{ fontSize: '12px', padding: '6px 10px', minWidth: '175px' }}
+                  value={currentSortValue}
+                  onChange={handleSortSelectChange}
+                >
+                  <option value="createdAt_desc">Recently Registered</option>
+                  <option value="createdAt_asc">First Registered (Oldest)</option>
+                  <option value="full_name_asc">Name (A → Z)</option>
+                  <option value="full_name_desc">Name (Z → A)</option>
+                  <option value="age_asc">Age (Youngest first)</option>
+                  <option value="age_desc">Age (Oldest first)</option>
+                  <option value="blood_group_asc">Blood Group (A → Z)</option>
+                </select>
+              </div>
+
+              <ViewToggle 
+                mode={displayMode} 
+                onChange={(m) => {
+                  setDisplayMode(m);
+                  localStorage.setItem('adixon_view_mode_patients', m);
+                }} 
+              />
+            </div>
           </div>
 
-          {user?.role === 'admin' && (
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <label className="form-label" style={{ fontSize: '13px', margin: 0, whiteSpace: 'nowrap', fontWeight: 'bold' }}>
-                Filter Clinic:
-              </label>
+          {/* Secondary Filters Bar */}
+          <div style={{ 
+            display: 'flex', 
+            alignItems: 'center', 
+            justifyContent: 'space-between', 
+            gap: '10px', 
+            flexWrap: 'wrap',
+            paddingTop: '10px',
+            borderTop: '1px solid var(--color-border)'
+          }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '12px', fontWeight: '600', color: 'var(--color-text-secondary)' }}>
+                <Filter size={13} /> Filters:
+              </span>
+
+              {/* Gender Filter */}
               <select
                 className="input-field"
-                style={{ maxWidth: '240px', fontSize: '13px' }}
-                value={filterClinicId}
-                onChange={(e) => setFilterClinicId(e.target.value)}
+                style={{ fontSize: '12px', padding: '4px 8px', width: 'auto', minWidth: '110px' }}
+                value={filterGender}
+                onChange={(e) => setFilterGender(e.target.value)}
               >
-                <option value="all">All Clinics (Master Admin)</option>
-                {clinicsList.map(c => (
-                  <option key={c._id} value={c._id}>{c.name}</option>
+                <option value="all">All Genders</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+
+              {/* Blood Group Filter */}
+              <select
+                className="input-field"
+                style={{ fontSize: '12px', padding: '4px 8px', width: 'auto', minWidth: '120px' }}
+                value={filterBloodGroup}
+                onChange={(e) => setFilterBloodGroup(e.target.value)}
+              >
+                <option value="all">All Blood Groups</option>
+                {['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'].map(bg => (
+                  <option key={bg} value={bg}>{bg}</option>
                 ))}
               </select>
+
+              {/* Age Range Filter */}
+              <select
+                className="input-field"
+                style={{ fontSize: '12px', padding: '4px 8px', width: 'auto', minWidth: '120px' }}
+                value={filterAgeGroup}
+                onChange={(e) => setFilterAgeGroup(e.target.value)}
+              >
+                <option value="all">All Ages</option>
+                <option value="0-17">0 - 17 Yrs (Pediatric)</option>
+                <option value="18-35">18 - 35 Yrs (Young Adult)</option>
+                <option value="36-59">36 - 59 Yrs (Adult)</option>
+                <option value="60+">60+ Yrs (Senior)</option>
+              </select>
+
+              {/* Allergies Filter */}
+              <select
+                className="input-field"
+                style={{ fontSize: '12px', padding: '4px 8px', width: 'auto', minWidth: '120px' }}
+                value={filterAllergy}
+                onChange={(e) => setFilterAllergy(e.target.value)}
+              >
+                <option value="all">Allergies: All</option>
+                <option value="has_allergies">⚠️ Has Allergies</option>
+                <option value="no_allergies">No Known Allergies</option>
+              </select>
+
+              {hasActiveFilters && (
+                <button
+                  type="button"
+                  className="btn btn-secondary"
+                  style={{ padding: '4px 8px', fontSize: '11px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+                  onClick={handleResetFilters}
+                  title="Reset all filters and sorting"
+                >
+                  <RotateCcw size={12} /> Reset Filters
+                </button>
+              )}
+            </div>
+
+            {/* Results Count Summary */}
+            <div style={{ fontSize: '12px', color: 'var(--color-text-tertiary)', fontWeight: '500' }}>
+              Showing <strong style={{ color: 'var(--color-text-primary)' }}>{filteredAndSorted.length}</strong> of {patients.length} patients
+            </div>
+          </div>
+
+          {/* Active Filter Badges */}
+          {activeFiltersCount > 0 && (
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap', paddingTop: '2px' }}>
+              <span style={{ fontSize: '11px', color: 'var(--color-text-tertiary)' }}>Active:</span>
+              {search.trim() && (
+                <span className="badge badge-info" style={{ gap: '4px', fontSize: '11px', cursor: 'pointer' }} onClick={() => setSearch('')}>
+                  Search: "{search}" <X size={10} />
+                </span>
+              )}
+              {filterGender !== 'all' && (
+                <span className="badge badge-info" style={{ gap: '4px', fontSize: '11px', cursor: 'pointer' }} onClick={() => setFilterGender('all')}>
+                  Gender: {filterGender} <X size={10} />
+                </span>
+              )}
+              {filterBloodGroup !== 'all' && (
+                <span className="badge badge-info" style={{ gap: '4px', fontSize: '11px', cursor: 'pointer' }} onClick={() => setFilterBloodGroup('all')}>
+                  Blood: {filterBloodGroup} <X size={10} />
+                </span>
+              )}
+              {filterAgeGroup !== 'all' && (
+                <span className="badge badge-info" style={{ gap: '4px', fontSize: '11px', cursor: 'pointer' }} onClick={() => setFilterAgeGroup('all')}>
+                  Age: {filterAgeGroup === '60+' ? '60+ Yrs' : `${filterAgeGroup} Yrs`} <X size={10} />
+                </span>
+              )}
+              {filterAllergy !== 'all' && (
+                <span className="badge badge-info" style={{ gap: '4px', fontSize: '11px', cursor: 'pointer' }} onClick={() => setFilterAllergy('all')}>
+                  {filterAllergy === 'has_allergies' ? 'Has Allergies' : 'No Allergies'} <X size={10} />
+                </span>
+              )}
             </div>
           )}
-
-          <ViewToggle 
-            mode={displayMode} 
-            onChange={(m) => {
-              setDisplayMode(m);
-              localStorage.setItem('adixon_view_mode_patients', m);
-            }} 
-          />
         </div>
 
         {loading ? (
           <div style={{ textAlign: 'center', padding: '40px', color: 'var(--color-text-tertiary)' }}>Loading patient files...</div>
-        ) : filtered.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: '40px', color: 'var(--color-text-tertiary)' }}>No patient files registered.</div>
+        ) : patients.length === 0 ? (
+          <div style={{ textAlign: 'center', padding: '40px', color: 'var(--color-text-tertiary)' }}>
+            <User size={36} style={{ margin: '0 auto 12px', opacity: 0.3 }} />
+            <div>No patient files registered.</div>
+          </div>
+        ) : filteredAndSorted.length === 0 ? (
+          <div className="card" style={{ textAlign: 'center', padding: '40px', color: 'var(--color-text-tertiary)' }}>
+            <Filter size={36} style={{ margin: '0 auto 12px', opacity: 0.3 }} />
+            <div style={{ fontWeight: '600', color: 'var(--color-text-primary)', marginBottom: '6px' }}>
+              No patients match criteria
+            </div>
+            <div style={{ fontSize: '13px', marginBottom: '14px' }}>
+              Try adjusting your search terms or filter selections.
+            </div>
+            <button className="btn btn-secondary" onClick={handleResetFilters} style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', margin: '0 auto' }}>
+              <RotateCcw size={13} /> Reset All Filters
+            </button>
+          </div>
         ) : displayMode === 'grid' ? (
           <div className="records-grid">
-            {filtered.map((p) => (
+            {filteredAndSorted.map((p) => (
               <div key={p._id} className="record-card">
                 <div className="record-card-header">
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
@@ -870,6 +1218,12 @@ export default function Patients() {
                       <span>Clinic: {p.clinic_id?.name || 'Clinic'}</span>
                     </div>
                   )}
+                  {p.createdAt && (
+                    <div className="record-card-row">
+                      <Calendar size={13} style={{ color: 'var(--color-text-tertiary)', flexShrink: 0 }} />
+                      <span>Registered: {new Date(p.createdAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}</span>
+                    </div>
+                  )}
                   {p.allergies && (
                     <div style={{ fontSize: '11px', color: 'var(--color-danger)', background: 'var(--color-danger-light)', padding: '4px 8px', borderRadius: '4px', marginTop: '2px' }}>
                       ⚠️ Allergy: {p.allergies}
@@ -907,17 +1261,38 @@ export default function Patients() {
             <table className="data-table">
               <thead>
                 <tr>
-                  <th>Patient Name</th>
-                  <th>Age / Gender</th>
+                  <th className="sortable" onClick={() => handleHeaderSort('full_name')} style={{ cursor: 'pointer' }} title="Click to sort by Patient Name">
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                      <span>Patient Name</span>
+                      {renderSortIndicator('full_name')}
+                    </div>
+                  </th>
+                  <th className="sortable" onClick={() => handleHeaderSort('age')} style={{ cursor: 'pointer' }} title="Click to sort by Age">
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                      <span>Age / Gender</span>
+                      {renderSortIndicator('age')}
+                    </div>
+                  </th>
                   <th>Phone Number</th>
                   {user?.role === 'admin' && <th>Clinic Facility</th>}
-                  <th>Blood Group</th>
+                  <th className="sortable" onClick={() => handleHeaderSort('blood_group')} style={{ cursor: 'pointer' }} title="Click to sort by Blood Group">
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                      <span>Blood Group</span>
+                      {renderSortIndicator('blood_group')}
+                    </div>
+                  </th>
                   <th>Allergies</th>
+                  <th className="sortable" onClick={() => handleHeaderSort('createdAt')} style={{ cursor: 'pointer' }} title="Click to sort by Registration Date">
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                      <span>Registered</span>
+                      {renderSortIndicator('createdAt')}
+                    </div>
+                  </th>
                   <th>Actions</th>
                 </tr>
               </thead>
               <tbody>
-                {filtered.map((p) => (
+                {filteredAndSorted.map((p) => (
                   <tr 
                     key={p._id} 
                     onClick={() => navigate(user?.role === 'admin' ? `/admin/patients/${p._id}` : `/patients/${p._id}`)} 
@@ -943,6 +1318,12 @@ export default function Patients() {
                     </td>
                     <td style={{ color: p.allergies ? 'var(--color-danger)' : 'inherit' }}>
                       {p.allergies || 'None'}
+                    </td>
+                    <td>
+                      <span style={{ fontSize: '12px', color: 'var(--color-text-secondary)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                        <Calendar size={12} style={{ opacity: 0.6 }} />
+                        {p.createdAt ? new Date(p.createdAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : '—'}
+                      </span>
                     </td>
                     <td onClick={(e) => e.stopPropagation()}>
                       <div style={{ display: 'flex', gap: '8px' }}>
