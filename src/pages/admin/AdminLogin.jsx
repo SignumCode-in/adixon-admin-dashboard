@@ -100,17 +100,19 @@ export default function AdminLogin() {
     <div className="auth-wrapper">
       <div className="auth-card" style={{ maxWidth: '440px' }}>
         <div className="auth-header">
-          <img 
-            src="/adixon-logo.png" 
-            alt="Adixon Clinic OS" 
-            style={{ 
-              height: '42px', 
-              maxWidth: '180px', 
-              objectFit: 'contain', 
-              margin: '0 auto 18px', 
-              display: 'block' 
-            }} 
-          />
+          <Link to="/" title="Back to Home" style={{ display: 'inline-block' }}>
+            <img 
+              src="/adixon-logo.png" 
+              alt="Adixon Clinic OS" 
+              style={{ 
+                height: '42px', 
+                maxWidth: '180px', 
+                objectFit: 'contain', 
+                margin: '0 auto 18px', 
+                display: 'block' 
+              }} 
+            />
+          </Link>
           <h2 className="auth-title" style={{ letterSpacing: '-0.02em' }}>Platform Administration</h2>
           <p className="auth-subtitle">Master command center & multi-tenant governance</p>
         </div>
@@ -374,9 +376,9 @@ export default function AdminLogin() {
             type="button"
             className="btn btn-secondary" 
             style={{ width: '100%', justifyContent: 'center', fontSize: '13px', gap: '6px' }}
-            onClick={() => navigate('/login')}
+            onClick={() => navigate('/doctor/login')}
           >
-            &larr; Return to Clinic Portal Login
+            &larr; Return to Doctor Portal Login
           </button>
         </div>
 
@@ -391,6 +393,10 @@ export default function AdminLogin() {
         </div>
 
         <div style={{ marginTop: '16px', display: 'flex', justifyContent: 'center', gap: '12px', fontSize: '12px', color: 'var(--color-text-tertiary)' }}>
+          <Link to="/" style={{ color: 'var(--color-text-secondary)', textDecoration: 'none' }}>
+            Home
+          </Link>
+          <span>&middot;</span>
           <Link to="/privacy-policy" style={{ color: 'var(--color-text-secondary)', textDecoration: 'none' }}>
             Privacy Policy
           </Link>

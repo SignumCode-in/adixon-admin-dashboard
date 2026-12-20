@@ -36,8 +36,16 @@ export const AuthProvider = ({ children }) => {
             localStorage.removeItem('refresh_token');
             localStorage.removeItem('session_id');
             localStorage.removeItem('user');
-            const isAdminPath = window.location.pathname.startsWith('/admin');
-            window.location.href = isAdminPath ? '/admin/login' : '/login';
+            const currentPath = window.location.pathname;
+            if (currentPath.startsWith('/admin')) {
+              window.location.href = '/admin/login';
+              return;
+            }
+            if (currentPath.startsWith('/doctor')) {
+              window.location.href = '/doctor/login';
+              return;
+            }
+            setLoading(false);
             return;
           }
           // Only fallback to cached user if backend was unreachable

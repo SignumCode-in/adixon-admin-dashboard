@@ -14,7 +14,7 @@ export default function Login() {
       if (user.role === 'admin') {
         navigate('/admin/dashboard', { replace: true });
       } else {
-        navigate('/dashboard', { replace: true });
+        navigate('/doctor/dashboard', { replace: true });
       }
     }
   }, [user, navigate]);
@@ -46,7 +46,7 @@ export default function Login() {
       if (res?.user?.role === 'admin') {
         navigate('/admin/dashboard');
       } else {
-        navigate('/dashboard');
+        navigate('/doctor/dashboard');
       }
     } catch (err) {
       console.error(err);
@@ -62,7 +62,7 @@ export default function Login() {
     setMessage('');
     try {
       await loginWithGoogle();
-      navigate('/dashboard');
+      navigate('/doctor/dashboard');
     } catch (err) {
       console.error(err);
       setError(err.response?.data?.message || err.message || 'Google Login failed.');
@@ -122,18 +122,20 @@ export default function Login() {
     <div className="auth-wrapper">
       <div className="auth-card" style={{ maxWidth: '440px' }}>
         <div className="auth-header">
-          <img 
-            src="/adixon-logo.png" 
-            alt="Adixon Clinic OS" 
-            style={{ 
-              height: '42px', 
-              maxWidth: '180px', 
-              objectFit: 'contain', 
-              margin: '0 auto 18px', 
-              display: 'block' 
-            }} 
-          />
-          <h2 className="auth-title" style={{ letterSpacing: '-0.02em' }}>Adixon Clinic Portal</h2>
+          <Link to="/" title="Back to Home" style={{ display: 'inline-block' }}>
+            <img 
+              src="/adixon-logo.png" 
+              alt="Adixon Clinic OS" 
+              style={{ 
+                height: '42px', 
+                maxWidth: '180px', 
+                objectFit: 'contain', 
+                margin: '0 auto 18px', 
+                display: 'block' 
+              }} 
+            />
+          </Link>
+          <h2 className="auth-title" style={{ letterSpacing: '-0.02em' }}>Adixon Doctor Portal</h2>
           <p className="auth-subtitle">Healthcare provider & clinical staff access</p>
         </div>
 
@@ -406,6 +408,10 @@ export default function Login() {
         </div>
 
         <div style={{ marginTop: '16px', display: 'flex', justifyContent: 'center', gap: '12px', fontSize: '12px', color: 'var(--color-text-tertiary)' }}>
+          <Link to="/" style={{ color: 'var(--color-text-secondary)', textDecoration: 'none' }}>
+            Home
+          </Link>
+          <span>&middot;</span>
           <Link to="/privacy-policy" style={{ color: 'var(--color-text-secondary)', textDecoration: 'none' }}>
             Privacy Policy
           </Link>

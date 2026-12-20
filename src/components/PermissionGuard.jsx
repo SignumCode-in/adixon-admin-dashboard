@@ -7,7 +7,7 @@ export default function PermissionGuard({ requiredRole, requiredPermission, chil
   const { user, isAdmin, isDoctor, hasPermission } = useAuth();
 
   if (!user) {
-    return <Navigate to="/login" replace />;
+    return <Navigate to="/doctor/login" replace />;
   }
 
   // Admin has access everywhere

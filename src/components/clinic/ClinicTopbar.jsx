@@ -11,17 +11,19 @@ export default function ClinicTopbar({ onToggleSidebar, onToggleNotifications, o
 
   const handleLogout = async () => {
     await logout();
-    navigate('/login');
+    navigate('/doctor/login');
   };
 
   const pathnames = location.pathname.split('/').filter(Boolean);
   const breadcrumbItems = [
-    { title: 'Clinic', path: '/dashboard' },
-    ...pathnames.map((name, index) => {
-      const path = `/${pathnames.slice(0, index + 1).join('/')}`;
-      const title = name.charAt(0).toUpperCase() + name.slice(1).replace(/-/g, ' ');
-      return { title, path };
-    }),
+    { title: 'Doctor', path: '/doctor/dashboard' },
+    ...pathnames
+      .filter((name) => name !== 'doctor')
+      .map((name, index, arr) => {
+        const path = `/doctor/${arr.slice(0, index + 1).join('/')}`;
+        const title = name.charAt(0).toUpperCase() + name.slice(1).replace(/-/g, ' ');
+        return { title, path };
+      }),
   ];
 
   return (
@@ -111,7 +113,7 @@ export default function ClinicTopbar({ onToggleSidebar, onToggleNotifications, o
                     {isDoctor ? 'PRIMARY CLINIC DOCTOR' : 'CLINIC STAFF'}
                   </div>
                 </div>
-                <Link to="/settings" className="dropdown-item" onClick={() => setDropdownOpen(false)}>
+                <Link to="/doctor/settings" className="dropdown-item" onClick={() => setDropdownOpen(false)}>
                   <Settings size={14} />
                   Clinic Profile & Settings
                 </Link>

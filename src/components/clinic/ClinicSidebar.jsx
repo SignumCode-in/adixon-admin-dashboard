@@ -25,7 +25,7 @@ export default function ClinicSidebar({ isCollapsed, onToggleCollapse, isMobileO
 
   const handleLogout = async () => {
     await logout();
-    navigate('/login');
+    navigate('/doctor/login');
   };
 
   const getInitials = (name) => {
@@ -40,27 +40,27 @@ export default function ClinicSidebar({ isCollapsed, onToggleCollapse, isMobileO
     {
       title: 'Clinical Care',
       items: [
-        { title: 'Dashboard', path: '/dashboard', icon: <Layout size={18} />, moduleKey: 'dashboard' },
-        { title: 'Patients & EHR', path: '/patients', icon: <UserCheck size={18} />, permission: 'patients', moduleKey: 'patients' },
-        { title: 'Appointments', path: '/appointments', icon: <CalendarDays size={18} />, permission: 'appointments', moduleKey: 'appointments' },
-        { title: 'Prescriptions', path: '/prescriptions', icon: <FileSpreadsheet size={18} />, permission: 'prescriptions', moduleKey: 'prescriptions' },
+        { title: 'Dashboard', path: '/doctor/dashboard', icon: <Layout size={18} />, moduleKey: 'dashboard' },
+        { title: 'Patients & EHR', path: '/doctor/patients', icon: <UserCheck size={18} />, permission: 'patients', moduleKey: 'patients' },
+        { title: 'Appointments', path: '/doctor/appointments', icon: <CalendarDays size={18} />, permission: 'appointments', moduleKey: 'appointments' },
+        { title: 'Prescriptions', path: '/doctor/prescriptions', icon: <FileSpreadsheet size={18} />, permission: 'prescriptions', moduleKey: 'prescriptions' },
       ]
     },
     {
       title: 'Medical Assets & Tests',
       items: [
-        { title: 'Medicines & Stock', path: '/medicines', icon: <Pill size={18} />, permission: 'medicines', moduleKey: 'medicines' },
-        { title: 'Medical Certificates', path: '/certificates', icon: <FileBadge size={18} />, permission: 'certificates', moduleKey: 'certificates' },
-        { title: 'Patient Instructions', path: '/instructions', icon: <FileText size={18} />, permission: 'instructions', moduleKey: 'instructions' },
-        { title: 'Consent Forms', path: '/consents', icon: <ClipboardCheck size={18} />, permission: 'consents', moduleKey: 'consents' },
-        { title: 'Templates', path: '/templates', icon: <Layout size={18} />, permission: 'templates', moduleKey: 'templates' },
+        { title: 'Medicines & Stock', path: '/doctor/medicines', icon: <Pill size={18} />, permission: 'medicines', moduleKey: 'medicines' },
+        { title: 'Medical Certificates', path: '/doctor/certificates', icon: <FileBadge size={18} />, permission: 'certificates', moduleKey: 'certificates' },
+        { title: 'Patient Instructions', path: '/doctor/instructions', icon: <FileText size={18} />, permission: 'instructions', moduleKey: 'instructions' },
+        { title: 'Consent Forms', path: '/doctor/consents', icon: <ClipboardCheck size={18} />, permission: 'consents', moduleKey: 'consents' },
+        { title: 'Templates', path: '/doctor/templates', icon: <Layout size={18} />, permission: 'templates', moduleKey: 'templates' },
       ]
     },
     {
       title: 'Clinic Administration',
       items: [
-        { title: 'Clinic Staff', path: '/users', icon: <Users size={18} />, doctorOnly: true, moduleKey: 'staff_management' },
-        { title: 'Clinic Settings', path: '/settings', icon: <Settings size={18} />, doctorOnly: true, moduleKey: 'clinic_settings' },
+        { title: 'Clinic Staff', path: '/doctor/users', icon: <Users size={18} />, doctorOnly: true, moduleKey: 'staff_management' },
+        { title: 'Clinic Settings', path: '/doctor/settings', icon: <Settings size={18} />, doctorOnly: true, moduleKey: 'clinic_settings' },
       ]
     }
   ];

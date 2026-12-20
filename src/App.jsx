@@ -10,7 +10,8 @@ import PermissionGuard from './components/PermissionGuard';
 import AdminLayout from './layouts/AdminLayout';
 import ClinicLayout from './layouts/ClinicLayout';
 
-// Dedicated Auth Pages
+// Public Landing & Auth Pages
+import LandingPage from './pages/LandingPage';
 import AdminLogin from './pages/admin/AdminLogin';
 import Login from './pages/Login';
 
@@ -53,14 +54,20 @@ export default function App() {
         <BrowserRouter>
           <Routes>
             {/* ======================================================== */}
-            {/* 1. PUBLIC AUTHENTICATION ROUTING                         */}
+            {/* 1. PUBLIC LANDING, AUTH & LEGAL ROUTING                  */}
             {/* ======================================================== */}
-            {/* Clinic Portal Login (Healthcare Providers & Staff) */}
-            <Route path="/login" element={<Login />} />
+            {/* Root Landing Page */}
+            <Route path="/" element={<LandingPage />} />
+
+            {/* Dedicated Doctor / Clinic Portal Authentication */}
+            <Route path="/doctor/login" element={<Login />} />
 
             {/* Dedicated Master Admin Authentication */}
             <Route path="/admin/login" element={<AdminLogin />} />
-            <Route path="/admin" element={<Navigate to="/admin/dashboard" replace />} />
+
+            {/* Legacy Redirects */}
+            <Route path="/login" element={<Navigate to="/doctor/login" replace />} />
+            <Route path="/dashboard" element={<Navigate to="/doctor/dashboard" replace />} />
 
             {/* Public Legal Pages */}
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
@@ -113,32 +120,33 @@ export default function App() {
             </Route>
 
             {/* ======================================================== */}
-            {/* 3. CLINIC OPERATIONS PORTAL (/*)                        */}
+            {/* 3. DOCTOR / CLINIC OPERATIONS PORTAL (/doctor/*)         */}
             {/* ======================================================== */}
             <Route
+              path="/doctor"
               element={
                 <ClinicGuard>
                   <ClinicLayout />
                 </ClinicGuard>
               }
             >
-              <Route path="/" element={<Navigate to="/dashboard" replace />} />
-              <Route path="/dashboard" element={<Dashboard />} />
+              <Route index element={<Navigate to="/doctor/dashboard" replace />} />
+              <Route path="dashboard" element={<Dashboard />} />
 
               {/* Patient Management & EHR */}
               <Route
-                path="/patients"
+                path="patients"
                 element={
                   <PermissionGuard requiredPermission="patients">
                     <Patients />
                   </PermissionGuard>
                 }
               />
-              <Route path="/patients/:patientId" element={<PatientDetails />} />
+              <Route path="patients/:patientId" element={<PatientDetails />} />
 
               {/* Appointments & Scheduling */}
               <Route
-                path="/appointments"
+                path="appointments"
                 element={
                   <PermissionGuard requiredPermission="appointments">
                     <Appointments />
@@ -148,7 +156,7 @@ export default function App() {
 
               {/* Prescriptions & E-Pharmacy */}
               <Route
-                path="/prescriptions"
+                path="prescriptions"
                 element={
                   <PermissionGuard requiredPermission="prescriptions">
                     <Prescriptions />
@@ -158,7 +166,7 @@ export default function App() {
 
               {/* Medicines & Pharmacy Inventory */}
               <Route
-                path="/medicines"
+                path="medicines"
                 element={
                   <PermissionGuard requiredPermission="medicines">
                     <Medicines />
@@ -168,7 +176,7 @@ export default function App() {
 
               {/* Clinical Documentation & Legal Forms */}
               <Route
-                path="/certificates"
+                path="certificates"
                 element={
                   <PermissionGuard requiredPermission="certificates">
                     <Certificates />
@@ -176,7 +184,7 @@ export default function App() {
                 }
               />
               <Route
-                path="/instructions"
+                path="instructions"
                 element={
                   <PermissionGuard requiredPermission="instructions">
                     <Instructions />
@@ -184,7 +192,7 @@ export default function App() {
                 }
               />
               <Route
-                path="/consents"
+                path="consents"
                 element={
                   <PermissionGuard requiredPermission="consents">
                     <Consents />
@@ -192,7 +200,7 @@ export default function App() {
                 }
               />
               <Route
-                path="/templates"
+                path="templates"
                 element={
                   <PermissionGuard requiredPermission="templates">
                     <Templates />
@@ -201,19 +209,20 @@ export default function App() {
               />
 
               {/* Staff Management & Clinic Settings */}
-              <Route path="/users" element={<Users />} />
-              <Route path="/settings" element={<Settings />} />
+              <Route path="users" element={<Users />} />
+              <Route path="settings" element={<Settings />} />
 
               {/* Secondary Productivity Utilities */}
-              <Route path="/kanban" element={<Kanban />} />
-              <Route path="/projects" element={<Projects />} />
+              <Route path="kanban" element={<Kanban />} />
+              <Route path="projects" element={<Projects />} />
             </Route>
 
             {/* ======================================================== */}
             {/* 4. CATCH-ALL REDIRECTS                                   */}
             {/* ======================================================== */}
             <Route path="/admin/*" element={<Navigate to="/admin/login" replace />} />
-            <Route path="*" element={<Navigate to="/login" replace />} />
+            <Route path="/doctor/*" element={<Navigate to="/doctor/login" replace />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </BrowserRouter>
       </ClinicProvider>

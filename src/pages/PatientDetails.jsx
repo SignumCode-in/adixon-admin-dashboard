@@ -1307,7 +1307,7 @@ export default function PatientDetails() {
               </h3>
               <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
                 <a
-                  href="/templates"
+                  href="/doctor/templates"
                   target="_blank"
                   rel="noreferrer"
                   className="btn btn-secondary"

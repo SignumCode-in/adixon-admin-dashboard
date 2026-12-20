@@ -19,11 +19,15 @@ export default function ClinicGuard({ children }) {
 
   // Not authenticated
   if (!user) {
-    return <Navigate to="/login" state={{ from: location }} replace />;
+    return <Navigate to="/doctor/login" state={{ from: location }} replace />;
   }
 
   // If user is Master Admin, redirect to their dedicated Admin portal
   if (user.role === 'admin') {
+    if (location.pathname.startsWith('/doctor/patients/')) {
+      const patientId = location.pathname.replace('/doctor/patients/', '');
+      return <Navigate to={`/admin/patients/${patientId}`} replace />;
+    }
     if (location.pathname.startsWith('/patients/')) {
       const patientId = location.pathname.replace('/patients/', '');
       return <Navigate to={`/admin/patients/${patientId}`} replace />;

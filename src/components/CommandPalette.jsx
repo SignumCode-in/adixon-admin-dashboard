@@ -145,7 +145,7 @@ export default function CommandPalette({ isOpen, onClose }) {
     if (isAdmin) {
       navigate(`/admin/patients/${patient._id}`);
     } else {
-      navigate(`/patients/${patient._id}`);
+      navigate(`/doctor/patients/${patient._id}`);
     }
     onClose();
   };
@@ -167,8 +167,8 @@ export default function CommandPalette({ isOpen, onClose }) {
       else if (presc.clinic_id?._id || presc.clinic_id) navigate(`/admin/clinics/${presc.clinic_id?._id || presc.clinic_id}/prescriptions`);
       else navigate('/admin/dashboard');
     } else {
-      if (patId) navigate(`/patients/${patId}`);
-      else navigate('/prescriptions');
+      if (patId) navigate(`/doctor/patients/${patId}`);
+      else navigate('/doctor/prescriptions');
     }
     onClose();
   };
@@ -180,8 +180,8 @@ export default function CommandPalette({ isOpen, onClose }) {
       else if (appt.clinic_id?._id || appt.clinic_id) navigate(`/admin/clinics/${appt.clinic_id?._id || appt.clinic_id}/appointments`);
       else navigate('/admin/dashboard');
     } else {
-      if (patId) navigate(`/patients/${patId}`);
-      else navigate('/appointments');
+      if (patId) navigate(`/doctor/patients/${patId}`);
+      else navigate('/doctor/appointments');
     }
     onClose();
   };
@@ -192,7 +192,7 @@ export default function CommandPalette({ isOpen, onClose }) {
       if (cId) navigate(`/admin/clinics/${cId}/templates`);
       else navigate('/admin/dashboard');
     } else {
-      navigate('/templates');
+      navigate('/doctor/templates');
     }
     onClose();
   };

@@ -30,7 +30,7 @@ export default function LegalLayout({
     <div className="legal-page">
       <header className="legal-topbar">
         <div className="legal-topbar-inner">
-          <Link to="/login" className="legal-brand">
+          <Link to="/" className="legal-brand">
             <img src="/adixon-logo.png" alt="Adixon Clinic OS" />
             <span className="legal-brand-divider" />
             <span className="legal-brand-label">Legal &amp; Compliance</span>
@@ -75,12 +75,12 @@ export default function LegalLayout({
               {theme === 'light' ? <Moon size={14} /> : <Sun size={14} />}
             </button>
             <Link
-              to="/login"
+              to="/doctor"
               className="btn btn-primary"
               style={{ fontSize: '12px', padding: '7px 14px', gap: '6px', textDecoration: 'none' }}
             >
               <ArrowLeft size={14} />
-              Clinic Portal
+              Doctor Portal
             </Link>
           </div>
         </div>
@@ -169,9 +169,11 @@ export default function LegalLayout({
             &copy; {new Date().getFullYear()} Adixon Clinic OS &middot; Operated by SignumCode. All rights reserved.
           </div>
           <div className="legal-footer-links">
+            <Link to="/">Home</Link>
             <Link to="/privacy-policy">Privacy Policy</Link>
             <Link to="/terms-and-conditions">Terms &amp; Conditions</Link>
-            <Link to="/login">Clinic Portal Login</Link>
+            <Link to="/doctor">Doctor Portal</Link>
+            <Link to="/admin">Admin Portal</Link>
             <a href="mailto:adixonclinicos@gmail.com">adixonclinicos@gmail.com</a>
           </div>
         </div>

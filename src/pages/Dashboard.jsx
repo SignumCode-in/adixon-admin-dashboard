@@ -326,10 +326,10 @@ export default function Dashboard() {
           </div>
         </div>
         <div style={{ display: 'flex', gap: '10px' }}>
-          <button className="btn btn-primary" onClick={() => navigate('/patients?add=true')}>
+          <button className="btn btn-primary" onClick={() => navigate('/doctor/patients?add=true')}>
             <UserPlus size={14} /> Register Patient
           </button>
-          <button className="btn btn-secondary" onClick={() => navigate('/appointments')}>
+          <button className="btn btn-secondary" onClick={() => navigate('/doctor/appointments')}>
             <PlusCircle size={14} /> Book Appointment
           </button>
         </div>
@@ -415,7 +415,7 @@ export default function Dashboard() {
       <div className="card">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
           <h3 style={{ fontSize: '15px', fontWeight: 'bold' }}>Today's Scheduled Appointments</h3>
-          <button className="btn btn-secondary" onClick={() => navigate('/appointments')} style={{ fontSize: '12px' }}>
+          <button className="btn btn-secondary" onClick={() => navigate('/doctor/appointments')} style={{ fontSize: '12px' }}>
             View Full Schedule
           </button>
         </div>
@@ -437,7 +437,7 @@ export default function Dashboard() {
                 return (
                   <tr 
                     key={a._id}
-                    onClick={() => patId && navigate(isAdmin ? `/admin/patients/${patId}` : `/patients/${patId}`)}
+                    onClick={() => patId && navigate(isAdmin ? `/admin/patients/${patId}` : `/doctor/patients/${patId}`)}
                     style={{ cursor: patId ? 'pointer' : 'default' }}
                     title={patId ? "Click to view patient details" : ""}
                   >

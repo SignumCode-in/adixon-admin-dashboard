@@ -1185,7 +1185,7 @@ export default function Patients() {
                     <div>
                       <div 
                         style={{ fontWeight: '600', fontSize: '14px', color: 'var(--color-primary)', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px' }}
-                        onClick={() => navigate(user?.role === 'admin' ? `/admin/patients/${p._id}` : `/patients/${p._id}`)}
+                        onClick={() => navigate(user?.role === 'admin' ? `/admin/patients/${p._id}` : `/doctor/patients/${p._id}`)}
                       >
                         {p.full_name}
                         <ExternalLink size={12} />
@@ -1240,7 +1240,7 @@ export default function Patients() {
                   <button 
                     className="btn btn-secondary" 
                     style={{ padding: '4px 8px', fontSize: '11px', gap: '4px' }}
-                    onClick={() => navigate(user?.role === 'admin' ? `/admin/patients/${p._id}` : `/patients/${p._id}`)}
+                    onClick={() => navigate(user?.role === 'admin' ? `/admin/patients/${p._id}` : `/doctor/patients/${p._id}`)}
                   >
                     <ExternalLink size={12} /> EHR Profile
                   </button>
@@ -1295,7 +1295,7 @@ export default function Patients() {
                 {filteredAndSorted.map((p) => (
                   <tr 
                     key={p._id} 
-                    onClick={() => navigate(user?.role === 'admin' ? `/admin/patients/${p._id}` : `/patients/${p._id}`)} 
+                    onClick={() => navigate(user?.role === 'admin' ? `/admin/patients/${p._id}` : `/doctor/patients/${p._id}`)} 
                     style={{ cursor: 'pointer' }}
                     title={`Click to view ${p.full_name}'s complete EHR & profile`}
                   >
