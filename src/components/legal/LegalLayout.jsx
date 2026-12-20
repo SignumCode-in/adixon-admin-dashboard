@@ -75,12 +75,12 @@ export default function LegalLayout({
               {theme === 'light' ? <Moon size={14} /> : <Sun size={14} />}
             </button>
             <Link
-              to="/doctor"
+              to="/"
               className="btn btn-primary"
               style={{ fontSize: '12px', padding: '7px 14px', gap: '6px', textDecoration: 'none' }}
             >
               <ArrowLeft size={14} />
-              Doctor Portal
+              Back to Home
             </Link>
           </div>
         </div>
@@ -172,7 +172,6 @@ export default function LegalLayout({
             <Link to="/">Home</Link>
             <Link to="/privacy-policy">Privacy Policy</Link>
             <Link to="/terms-and-conditions">Terms &amp; Conditions</Link>
-            <Link to="/doctor">Doctor Portal</Link>
             <a href="mailto:adixonclinicos@gmail.com">adixonclinicos@gmail.com</a>
           </div>
         </div>
