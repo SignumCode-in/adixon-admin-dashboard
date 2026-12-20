@@ -88,6 +88,19 @@ export const AuthProvider = ({ children }) => {
       const loginRes = await authAPI.login(idToken);
       const userProfile = loginRes.data.user;
 
+      // Reject platform admin credentials on the doctor/clinic portal without leaking role
+      if (!userProfile || userProfile.role === 'admin') {
+        localStorage.removeItem('id_token');
+        localStorage.removeItem('refresh_token');
+        localStorage.removeItem('session_id');
+        localStorage.removeItem('user');
+        setToken(null);
+        setUser(null);
+        const err = new Error('Invalid email or password.');
+        err.isUnauthorized = true;
+        throw err;
+      }
+
       // 3. Save to state & storage
       setToken(idToken);
       setUser(userProfile);
@@ -160,6 +173,18 @@ export const AuthProvider = ({ children }) => {
 
       const loginRes = await authAPI.login(idToken);
       const userProfile = loginRes.data.user;
+
+      if (!userProfile || userProfile.role === 'admin') {
+        localStorage.removeItem('id_token');
+        localStorage.removeItem('refresh_token');
+        localStorage.removeItem('session_id');
+        localStorage.removeItem('user');
+        setToken(null);
+        setUser(null);
+        const err = new Error('Invalid email or password.');
+        err.isUnauthorized = true;
+        throw err;
+      }
 
       setToken(idToken);
       setUser(userProfile);

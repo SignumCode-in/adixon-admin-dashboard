@@ -8,14 +8,10 @@ export default function Login() {
   const { user, loginClinic, loginWithGoogle, theme, toggleTheme } = useAuth();
   const navigate = useNavigate();
 
-  // If already authenticated, redirect appropriately
+  // If already authenticated as a clinic user, redirect to doctor dashboard
   useEffect(() => {
-    if (user) {
-      if (user.role === 'admin') {
-        navigate('/admin/dashboard', { replace: true });
-      } else {
-        navigate('/doctor/dashboard', { replace: true });
-      }
+    if (user && user.role !== 'admin') {
+      navigate('/doctor/dashboard', { replace: true });
     }
   }, [user, navigate]);
 
@@ -42,12 +38,8 @@ export default function Login() {
     setError('');
     setMessage('');
     try {
-      const res = await loginClinic(email, password);
-      if (res?.user?.role === 'admin') {
-        navigate('/admin/dashboard');
-      } else {
-        navigate('/doctor/dashboard');
-      }
+      await loginClinic(email, password);
+      navigate('/doctor/dashboard');
     } catch (err) {
       console.error(err);
       setError(err.response?.data?.message || 'Invalid email or password.');
@@ -383,21 +375,7 @@ export default function Login() {
           </form>
         )}
 
-        <div style={{ marginTop: '20px', paddingTop: '16px', borderTop: '1px solid var(--color-border)', textAlign: 'center' }}>
-          <p style={{ fontSize: '13px', color: 'var(--color-text-secondary)', marginBottom: '8px' }}>
-            System or Platform Administrator?
-          </p>
-          <button 
-            type="button"
-            className="btn btn-secondary" 
-            style={{ width: '100%', justifyContent: 'center', fontSize: '13px', gap: '6px' }}
-            onClick={() => navigate('/admin/login')}
-          >
-            Sign In to Master Admin Console &rarr;
-          </button>
-        </div>
-
-        <div style={{ marginTop: '16px', display: 'flex', justifyContent: 'center' }}>
+        <div style={{ marginTop: '20px', paddingTop: '16px', borderTop: '1px solid var(--color-border)', display: 'flex', justifyContent: 'center' }}>
           <button
             onClick={toggleTheme}
             className="btn btn-secondary"

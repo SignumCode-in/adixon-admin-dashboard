@@ -173,7 +173,6 @@ export default function LegalLayout({
             <Link to="/privacy-policy">Privacy Policy</Link>
             <Link to="/terms-and-conditions">Terms &amp; Conditions</Link>
             <Link to="/doctor">Doctor Portal</Link>
-            <Link to="/admin">Admin Portal</Link>
             <a href="mailto:adixonclinicos@gmail.com">adixonclinicos@gmail.com</a>
           </div>
         </div>

@@ -2,7 +2,6 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import {
   Stethoscope,
-  ShieldCheck,
   ArrowRight,
   Users,
   CalendarDays,
@@ -11,13 +10,14 @@ import {
   FileBadge,
   FileText,
   Lock,
-  Activity,
-  Database,
   CheckCircle2,
   Sun,
   Moon,
-  ChevronRight,
   Hospital,
+  UserCheck,
+  Sparkles,
+  ShieldCheck,
+  ClipboardCheck,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import './LandingPage.css';
@@ -26,63 +26,106 @@ const CLINICAL_FEATURES = [
   {
     icon: <Users size={20} />,
     title: 'Patients & EHR',
-    description: 'Centralized patient profiles, medical history, allergies, and visit records scoped cleanly to each clinic.',
+    description: 'Centralized patient profiles, demographics, allergies, medical history, and follow-up records tailored to your clinic.',
   },
   {
     icon: <CalendarDays size={20} />,
     title: 'Appointments & Scheduling',
-    description: 'Real-time appointment booking, daily queues, status tracking, and doctor-level schedule visibility.',
+    description: 'Book consultations, track daily queues, and keep doctors and front-desk staff aligned on every scheduled visit.',
   },
   {
     icon: <FileSpreadsheet size={20} />,
     title: 'Digital Prescriptions',
-    description: 'Create structured prescriptions with custom templates and export print-ready branded PDFs instantly.',
+    description: 'Create structured prescriptions with reusable templates and export print-ready branded PDFs in seconds.',
   },
   {
     icon: <Pill size={20} />,
-    title: 'Medicines & Inventory',
-    description: 'Manage clinic-scoped medicine catalogs, autocomplete entries, and bulk spreadsheet imports.',
+    title: 'Medicines & Stock',
+    description: 'Maintain your clinic-specific medicine catalog with fast autocomplete suggestions and bulk spreadsheet imports.',
   },
   {
     icon: <FileBadge size={20} />,
     title: 'Certificates & Consents',
-    description: 'Generate medical certificates, patient instruction sheets, and consent forms with PDF preview.',
+    description: 'Generate medical certificates, recovery instruction sheets, and consent forms with instant PDF previews.',
   },
   {
     icon: <FileText size={20} />,
     title: 'PDF Template Studio',
-    description: 'Customize clinical document layouts and branding with reusable templates tailored per clinic.',
+    description: 'Customize logos, headers, and document layouts so every prescription and form reflects your clinic brand.',
+  },
+];
+
+const WORKFLOW_STEPS = [
+  {
+    step: '01',
+    title: 'Set up your clinic',
+    description: 'Configure your clinic details, branding, logo, and add doctors or reception staff with custom access permissions.',
+  },
+  {
+    step: '02',
+    title: 'Manage patients & visits',
+    description: 'Register patients, schedule appointments, filter records quickly, and keep every visit and allergy history organized.',
+  },
+  {
+    step: '03',
+    title: 'Prescribe & print documents',
+    description: 'Issue prescriptions, medical certificates, instructions, and consent PDFs effortlessly from reusable clinic templates.',
+  },
+];
+
+const WORKSPACE_HIGHLIGHTS = [
+  {
+    icon: <Users size={16} style={{ color: '#0d9488' }} />,
+    bg: 'rgba(13, 148, 136, 0.12)',
+    title: 'Patient Directory & EHR',
+    meta: 'Profiles, allergies, history & visit logs',
+  },
+  {
+    icon: <CalendarDays size={16} style={{ color: 'var(--color-primary)' }} />,
+    bg: 'var(--color-primary-light)',
+    title: 'Daily Appointments',
+    meta: 'Real-time booking & status tracking',
+  },
+  {
+    icon: <FileSpreadsheet size={16} style={{ color: '#0d9488' }} />,
+    bg: 'rgba(13, 148, 136, 0.12)',
+    title: 'Prescriptions & PDFs',
+    meta: 'Custom templates & instant exports',
+  },
+  {
+    icon: <ClipboardCheck size={16} style={{ color: 'var(--color-warning)' }} />,
+    bg: 'var(--color-warning-light)',
+    title: 'Certificates, Consents & Stock',
+    meta: 'All clinic documents in one place',
   },
 ];
 
 const SECURITY_PILLARS = [
   {
-    icon: <Lock size={16} style={{ color: 'var(--color-primary)' }} />,
-    title: 'Role-Based Access',
-    description: 'Granular separation between Master Admins, Primary Doctors, and permission-scoped Clinic Staff.',
+    icon: <UserCheck size={16} style={{ color: 'var(--color-accent)' }} />,
+    title: 'Doctor & Staff Roles',
+    description: 'Doctors manage clinic settings while staff members only see the sections and actions permitted for their role.',
   },
   {
-    icon: <Hospital size={16} style={{ color: 'var(--color-accent)' }} />,
-    title: 'Multi-Tenant Isolation',
-    description: 'Dedicated clinic workspaces keep patient data, stock, and templates strictly separated by facility.',
+    icon: <Hospital size={16} style={{ color: 'var(--color-primary)' }} />,
+    title: 'Isolated Clinic Workspace',
+    description: 'Every clinic keeps its own patients, prescriptions, medicine catalog, and templates neatly separated.',
   },
   {
-    icon: <ShieldCheck size={16} style={{ color: '#4f46e5' }} />,
-    title: 'Verified Sessions',
-    description: 'Firebase authentication backed by live session verification and instant revocation controls.',
+    icon: <Lock size={16} style={{ color: '#0d9488' }} />,
+    title: 'Protected Sign-In',
+    description: 'Verified authentication with Google sign-in, OTP password recovery, and live session protection.',
   },
   {
-    icon: <Activity size={16} style={{ color: 'var(--color-warning)' }} />,
-    title: 'Audit & Observability',
-    description: 'Track platform activity, security events, and per-clinic storage utilization from one console.',
+    icon: <Sparkles size={16} style={{ color: 'var(--color-warning)' }} />,
+    title: 'Built for Daily Speed',
+    description: 'Responsive light and dark interface with quick search so busy clinics can work smoothly on any screen.',
   },
 ];
 
 export default function LandingPage() {
   const { user, theme, toggleTheme } = useAuth();
-
   const isDoctorOrStaff = user && user.role !== 'admin';
-  const isAdminUser = user && user.role === 'admin';
 
   return (
     <div className="landing-page">
@@ -95,8 +138,8 @@ export default function LandingPage() {
           </Link>
 
           <nav className="landing-nav-links" aria-label="Main navigation">
-            <a href="#portals" className="landing-nav-link">Portals</a>
             <a href="#features" className="landing-nav-link">Features</a>
+            <a href="#workflow" className="landing-nav-link">How It Works</a>
             <a href="#security" className="landing-nav-link">Security</a>
             <Link to="/privacy-policy" className="landing-nav-link">Privacy</Link>
           </nav>
@@ -111,14 +154,6 @@ export default function LandingPage() {
             >
               {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
             </button>
-            <Link
-              to="/admin"
-              className="btn btn-secondary landing-hide-mobile"
-              style={{ fontSize: '13px', padding: '8px 14px', textDecoration: 'none', gap: '6px' }}
-            >
-              <ShieldCheck size={14} />
-              Admin Portal
-            </Link>
             <Link
               to="/doctor"
               className="btn btn-primary"
@@ -137,215 +172,106 @@ export default function LandingPage() {
           <div>
             <div className="landing-hero-badge">
               <span className="landing-hero-badge-dot" />
-              Unified Healthcare Operations Platform
+              All-in-One Clinic Operating System
             </div>
 
             <h1 className="landing-hero-title">
-              Run your clinic with{' '}
-              <span className="landing-hero-accent">precision, speed, and control.</span>
+              One simple OS for{' '}
+              <span className="landing-hero-accent">every clinic to manage patients and care.</span>
             </h1>
 
             <p className="landing-hero-subtitle">
-              Adixon Clinic OS brings patient EHR, appointments, digital prescriptions, PDF templates,
-              and multi-tenant platform governance together under one secure workspace.
+              Adixon Clinic OS empowers any clinic to organize patient records, schedule appointments,
+              issue digital prescriptions, track medicines, and manage staff — all from one secure workspace.
             </p>
 
             <div className="landing-hero-cta">
               <Link to="/doctor" className="landing-btn-lg landing-btn-doctor">
                 <Stethoscope size={18} />
-                {isDoctorOrStaff ? 'Go to Doctor Dashboard' : 'Open Doctor Portal'}
+                {isDoctorOrStaff ? 'Go to Dashboard' : 'Open Doctor Portal'}
                 <ArrowRight size={16} />
               </Link>
-              <Link to="/admin" className="landing-btn-lg landing-btn-admin">
-                <ShieldCheck size={18} />
-                {isAdminUser ? 'Go to Admin Console' : 'Admin Portal'}
-              </Link>
+              <a href="#features" className="landing-btn-lg landing-btn-secondary">
+                Explore Features
+              </a>
             </div>
 
             <div className="landing-hero-meta">
               <span className="landing-hero-meta-item">
                 <CheckCircle2 size={15} style={{ color: 'var(--color-accent)' }} />
-                Dedicated Doctor &amp; Admin portals
-              </span>
-              <span className="landing-hero-meta-item">
-                <CheckCircle2 size={15} style={{ color: 'var(--color-accent)' }} />
-                Multi-tenant clinic isolation
+                Built for clinics of any size
               </span>
               <span className="landing-hero-meta-item">
                 <CheckCircle2 size={15} style={{ color: 'var(--color-accent)' }} />
                 Instant branded PDF exports
               </span>
+              <span className="landing-hero-meta-item">
+                <CheckCircle2 size={15} style={{ color: 'var(--color-accent)' }} />
+                Permission-based staff access
+              </span>
             </div>
           </div>
 
-          {/* Interactive Portal Switcher Preview */}
-          <div className="landing-preview-card" aria-label="Portal overview">
+          {/* Clinic Workspace Preview */}
+          <div className="landing-preview-card" aria-label="Clinic workspace overview">
             <div className="landing-preview-bar">
               <div className="landing-preview-dots">
                 <span />
                 <span />
                 <span />
               </div>
-              <div className="landing-preview-url">adixon-clinic-os</div>
+              <div className="landing-preview-url">Adixon Clinic OS</div>
             </div>
 
             <div className="landing-preview-body">
               <div className="landing-preview-stats">
                 <div className="landing-preview-stat">
-                  <div className="landing-preview-stat-label">Clinical Modules</div>
+                  <div className="landing-preview-stat-label">Designed For</div>
                   <div className="landing-preview-stat-value">
-                    <Database size={16} style={{ color: 'var(--color-primary)' }} />
-                    EHR &amp; Rx Suite
+                    <Hospital size={16} style={{ color: 'var(--color-primary)' }} />
+                    Any Clinic
                   </div>
                 </div>
                 <div className="landing-preview-stat">
-                  <div className="landing-preview-stat-label">Access Model</div>
+                  <div className="landing-preview-stat-label">Clinic Data</div>
                   <div className="landing-preview-stat-value">
-                    <Lock size={16} style={{ color: 'var(--color-accent)' }} />
-                    Role-Scoped
+                    <ShieldCheck size={16} style={{ color: 'var(--color-accent)' }} />
+                    Private &amp; Scoped
                   </div>
                 </div>
               </div>
 
               <div className="landing-preview-route-list">
-                <Link to="/doctor" className="landing-preview-route">
-                  <div className="landing-preview-route-left">
-                    <div
-                      className="landing-preview-icon"
-                      style={{ background: 'rgba(13, 148, 136, 0.12)', color: '#0d9488' }}
-                    >
-                      <Stethoscope size={18} />
-                    </div>
-                    <div>
-                      <div className="landing-preview-route-title">Doctor &amp; Clinic Portal</div>
-                      <div className="landing-preview-route-path">/doctor</div>
-                    </div>
-                  </div>
-                  <ChevronRight size={18} style={{ color: 'var(--color-text-tertiary)' }} />
-                </Link>
-
-                <Link to="/admin" className="landing-preview-route">
-                  <div className="landing-preview-route-left">
-                    <div
-                      className="landing-preview-icon"
-                      style={{ background: 'rgba(79, 70, 229, 0.12)', color: '#4f46e5' }}
-                    >
-                      <ShieldCheck size={18} />
-                    </div>
-                    <div>
-                      <div className="landing-preview-route-title">Master Admin Portal</div>
-                      <div className="landing-preview-route-path">/admin</div>
+                {WORKSPACE_HIGHLIGHTS.map((item) => (
+                  <div key={item.title} className="landing-preview-item">
+                    <div className="landing-preview-route-left">
+                      <div
+                        className="landing-preview-icon"
+                        style={{ background: item.bg }}
+                      >
+                        {item.icon}
+                      </div>
+                      <div>
+                        <div className="landing-preview-route-title">{item.title}</div>
+                        <div className="landing-preview-route-meta">{item.meta}</div>
+                      </div>
                     </div>
                   </div>
-                  <ChevronRight size={18} style={{ color: 'var(--color-text-tertiary)' }} />
-                </Link>
+                ))}
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Dual Portals Section */}
-      <section id="portals" className="landing-section landing-section-alt">
-        <div className="landing-container">
-          <div className="landing-section-head">
-            <div className="landing-eyebrow">Choose Your Workspace</div>
-            <h2 className="landing-section-title">Two focused portals. One connected platform.</h2>
-            <p className="landing-section-subtitle">
-              Clinical teams and platform administrators each get a streamlined workspace tailored to their daily responsibilities.
-            </p>
-          </div>
-
-          <div className="landing-portals-grid">
-            {/* Doctor / Clinic Portal Card */}
-            <article className="landing-portal-card doctor">
-              <div className="landing-portal-header">
-                <div className="landing-portal-icon doctor">
-                  <Stethoscope size={24} />
-                </div>
-                <span className="landing-portal-path">/doctor</span>
-              </div>
-
-              <h3 className="landing-portal-title">Doctor &amp; Clinic Portal</h3>
-              <p className="landing-portal-desc">
-                Built for doctors and clinic staff to handle day-to-day patient care, appointments, prescriptions, and clinical records.
-              </p>
-
-              <ul className="landing-portal-list">
-                <li>
-                  <CheckCircle2 size={16} style={{ color: '#0d9488' }} />
-                  <span>Manage patient EHR profiles, history, and follow-ups</span>
-                </li>
-                <li>
-                  <CheckCircle2 size={16} style={{ color: '#0d9488' }} />
-                  <span>Book appointments and track today&apos;s consultation schedule</span>
-                </li>
-                <li>
-                  <CheckCircle2 size={16} style={{ color: '#0d9488' }} />
-                  <span>Issue prescriptions, certificates, instructions, and consent PDFs</span>
-                </li>
-                <li>
-                  <CheckCircle2 size={16} style={{ color: '#0d9488' }} />
-                  <span>Control staff access permissions and clinic branding settings</span>
-                </li>
-              </ul>
-
-              <Link to="/doctor" className="landing-btn-lg landing-btn-doctor">
-                {isDoctorOrStaff ? 'Continue to Doctor Portal' : 'Sign In as Doctor / Staff'}
-                <ArrowRight size={16} />
-              </Link>
-            </article>
-
-            {/* Admin Portal Card */}
-            <article className="landing-portal-card admin">
-              <div className="landing-portal-header">
-                <div className="landing-portal-icon admin">
-                  <ShieldCheck size={24} />
-                </div>
-                <span className="landing-portal-path">/admin</span>
-              </div>
-
-              <h3 className="landing-portal-title">Master Admin Portal</h3>
-              <p className="landing-portal-desc">
-                Command center for platform administrators overseeing multiple clinics, global analytics, security, and system governance.
-              </p>
-
-              <ul className="landing-portal-list">
-                <li>
-                  <CheckCircle2 size={16} style={{ color: '#4f46e5' }} />
-                  <span>Onboard and inspect clinics with deep-dive tenant switching</span>
-                </li>
-                <li>
-                  <CheckCircle2 size={16} style={{ color: '#4f46e5' }} />
-                  <span>Monitor platform analytics and per-clinic storage usage</span>
-                </li>
-                <li>
-                  <CheckCircle2 size={16} style={{ color: '#4f46e5' }} />
-                  <span>Manage users, enabled modules, and role-based access control</span>
-                </li>
-                <li>
-                  <CheckCircle2 size={16} style={{ color: '#4f46e5' }} />
-                  <span>Review security posture, active sessions, and audit logs</span>
-                </li>
-              </ul>
-
-              <Link to="/admin" className="landing-btn-lg landing-btn-admin-solid">
-                {isAdminUser ? 'Continue to Admin Console' : 'Sign In as Administrator'}
-                <ArrowRight size={16} />
-              </Link>
-            </article>
-          </div>
-        </div>
-      </section>
-
       {/* Features Section */}
-      <section id="features" className="landing-section">
+      <section id="features" className="landing-section landing-section-alt">
         <div className="landing-container">
           <div className="landing-section-head">
-            <div className="landing-eyebrow">Clinical Toolkit</div>
-            <h2 className="landing-section-title">Everything a modern clinic needs every day</h2>
+            <div className="landing-eyebrow">Clinic Toolkit</div>
+            <h2 className="landing-section-title">Everything your clinic needs to run smoothly</h2>
             <p className="landing-section-subtitle">
-              Streamlined tools designed to reduce paperwork so practitioners can spend more time with patients.
+              From patient registration to printed prescriptions, replace scattered registers and tools with one unified clinic OS.
             </p>
           </div>
 
@@ -361,14 +287,37 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Security Section */}
+      {/* How It Works Section */}
+      <section id="workflow" className="landing-section">
+        <div className="landing-container">
+          <div className="landing-section-head">
+            <div className="landing-eyebrow">Simple Workflow</div>
+            <h2 className="landing-section-title">Designed so any clinic can get started fast</h2>
+            <p className="landing-section-subtitle">
+              Clean daily workflows built for doctors, receptionists, and clinic staff — no steep learning curve.
+            </p>
+          </div>
+
+          <div className="landing-steps-grid">
+            {WORKFLOW_STEPS.map((item) => (
+              <article key={item.step} className="landing-step-card">
+                <div className="landing-step-number">{item.step}</div>
+                <h3 className="landing-step-title">{item.title}</h3>
+                <p className="landing-step-desc">{item.description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Security & Privacy Section */}
       <section id="security" className="landing-section landing-section-alt">
         <div className="landing-container">
           <div className="landing-section-head">
-            <div className="landing-eyebrow">Security &amp; Governance</div>
-            <h2 className="landing-section-title">Built with privacy and accountability first</h2>
+            <div className="landing-eyebrow">Built for Trust</div>
+            <h2 className="landing-section-title">Private, organized, and ready for your team</h2>
             <p className="landing-section-subtitle">
-              Clear portal boundaries, authenticated sessions, and auditable operations keep clinic data protected.
+              Keep patient details secure while giving doctors and staff fast access to the tools they use every day.
             </p>
           </div>
 
@@ -391,26 +340,15 @@ export default function LandingPage() {
         <div className="landing-container">
           <div className="landing-cta-box">
             <div>
-              <h2 className="landing-cta-title">Ready to open your workspace?</h2>
+              <h2 className="landing-cta-title">Ready to manage your clinic with Adixon?</h2>
               <p className="landing-cta-subtitle">
-                Access the Doctor &amp; Clinic Portal at <code>/doctor</code> or manage your organization from the Admin Portal at <code>/admin</code>.
+                Open your clinic workspace to manage patients, appointments, digital prescriptions, medicines, and staff.
               </p>
             </div>
             <div className="landing-cta-actions">
               <Link to="/doctor" className="landing-btn-lg landing-btn-doctor">
-                Doctor Portal
+                {isDoctorOrStaff ? 'Go to Dashboard' : 'Open Doctor Portal'}
                 <ArrowRight size={16} />
-              </Link>
-              <Link
-                to="/admin"
-                className="landing-btn-lg"
-                style={{
-                  background: 'rgba(255, 255, 255, 0.1)',
-                  color: '#ffffff',
-                  border: '1px solid rgba(255, 255, 255, 0.24)',
-                }}
-              >
-                Admin Portal
               </Link>
             </div>
           </div>
@@ -425,7 +363,6 @@ export default function LandingPage() {
           </div>
           <div className="landing-footer-links">
             <Link to="/doctor">Doctor Portal</Link>
-            <Link to="/admin">Admin Portal</Link>
             <Link to="/privacy-policy">Privacy Policy</Link>
             <Link to="/terms-and-conditions">Terms &amp; Conditions</Link>
             <a href="mailto:adixonclinicos@gmail.com">adixonclinicos@gmail.com</a>
