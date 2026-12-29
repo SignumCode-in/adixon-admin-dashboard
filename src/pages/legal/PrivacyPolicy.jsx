@@ -24,7 +24,7 @@ const PRIVACY_SECTIONS = [
       <>
         <p>
           Adixon Clinic OS (&ldquo;Adixon&rdquo;, &ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;us&rdquo;), operated by
-          SignumCode, provides clinic operations, appointment scheduling, prescription generation, and medical record
+          Tuba Tree, provides clinic operations, appointment scheduling, prescription generation, and medical record
           management software through our mobile application (<strong>Adixon Clinic OS</strong> for Android and iOS,
           package <code>com.adixon.clinicos</code>) and our web portal (<strong>Adixon Clinic Portal &amp; Admin Dashboard</strong>).
         </p>
@@ -230,7 +230,7 @@ const PRIVACY_SECTIONS = [
           If you have any questions, concerns, or data requests regarding this Privacy Policy, please contact us at:
         </p>
         <div className="legal-callout">
-          <strong>Adixon Clinic OS — SignumCode</strong>
+          <strong>Adixon Clinic OS — Tuba Tree</strong>
           <br />
           Email:{' '}
           <a href="mailto:adixonclinicos@gmail.com" style={{ color: 'var(--color-primary)' }}>

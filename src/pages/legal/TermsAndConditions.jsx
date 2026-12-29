@@ -27,7 +27,7 @@ const TERMS_SECTIONS = [
           These Terms &amp; Conditions (&ldquo;Terms&rdquo;) govern your access to and use of{' '}
           <strong>Adixon Clinic OS</strong>—including the web portal, administrative dashboard, REST APIs, and the Adixon
           Clinic OS mobile applications for Android and iOS (collectively, the &ldquo;Service&rdquo;)—operated by
-          SignumCode (&ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;us&rdquo;).
+          Tuba Tree (&ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;us&rdquo;).
         </p>
         <p>
           By creating an account, signing in, or using the Service, you agree to be bound by these Terms and our{' '}
@@ -138,7 +138,7 @@ const TERMS_SECTIONS = [
       <>
         <p>
           <strong>Platform Ownership:</strong> All software code, user interfaces, trademarks, logos, and documentation
-          comprising Adixon Clinic OS remain the exclusive property of SignumCode and its licensors.
+          comprising Adixon Clinic OS remain the exclusive property of Tuba Tree and its licensors.
         </p>
         <p>
           <strong>Your Clinic Data:</strong> You retain full ownership of all clinic branding assets (logos, stamps,
@@ -177,7 +177,7 @@ const TERMS_SECTIONS = [
           including merchantability, fitness for a particular purpose, or non-infringement.
         </p>
         <p>
-          To the fullest extent permitted by law, SignumCode and its affiliates shall not be liable for any indirect,
+          To the fullest extent permitted by law, Tuba Tree and its affiliates shall not be liable for any indirect,
           incidental, special, consequential, or punitive damages, loss of profits, data loss, or clinical liability
           arising out of or related to your use of (or inability to use) the Service.
         </p>
@@ -220,7 +220,7 @@ const TERMS_SECTIONS = [
       <>
         <p>For questions about these Terms &amp; Conditions or clinic workspace support, please reach out to:</p>
         <div className="legal-callout">
-          <strong>Adixon Clinic OS — SignumCode</strong>
+          <strong>Adixon Clinic OS — Tuba Tree</strong>
           <br />
           Email:{' '}
           <a href="mailto:adixonclinicos@gmail.com" style={{ color: 'var(--color-primary)' }}>
