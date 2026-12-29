@@ -166,7 +166,14 @@ export default function LegalLayout({
       <footer className="legal-footer">
         <div className="legal-footer-inner">
           <div>
-            &copy; {new Date().getFullYear()} Adixon Clinic OS &middot; Operated by SignumCode. All rights reserved.
+            &copy; {new Date().getFullYear()} Adixon Clinic OS &middot; Developed by{' '}
+            <a
+              href="https://wa.me/917347539411"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Tuba Tree
+            </a>
           </div>
           <div className="legal-footer-links">
             <Link to="/">Home</Link>

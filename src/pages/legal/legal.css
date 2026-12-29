@@ -354,13 +354,13 @@
   flex-wrap: wrap;
 }
 
-.legal-footer-links a {
+.legal-footer-inner a {
   color: var(--color-primary);
   text-decoration: none;
   font-weight: 500;
 }
 
-.legal-footer-links a:hover {
+.legal-footer-inner a:hover {
   text-decoration: underline;
 }
 
