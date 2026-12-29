@@ -1101,7 +1101,16 @@ export default function LandingPage() {
         </div>
 
         <div className="landing-footer-bottom">
-          <div>&copy; {new Date().getFullYear()} Adixon Clinic OS &middot; Operated by SignumCode. All rights reserved.</div>
+          <div>
+            &copy; {new Date().getFullYear()} Adixon Clinic OS &middot; Designed & Developed by{' '}
+            <a
+              href="https://wa.me/917347539411"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Tuba Tree
+            </a>
+          </div>
           <div>Built for modern clinics everywhere.</div>
         </div>
       </footer>
